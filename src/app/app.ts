@@ -4,6 +4,8 @@ import { HeaderComponent } from './header-component/header-component';
 import { BannerLandingPageComponent } from './banner-landing-page-component/banner-landing-page-component';
 import { DescubrimientoComponent } from './descubrimiento-component/descubrimiento-component';
 import { CatalogoServiciosComponent } from './catalogo-servicios-component/catalogo-servicios-component';
+import { ActividadesComponent } from './actividades-component/actividades-component';
+
 @Component({
   selector: 'app-root',
   imports: [
@@ -12,6 +14,7 @@ import { CatalogoServiciosComponent } from './catalogo-servicios-component/catal
     BannerLandingPageComponent,
     DescubrimientoComponent,
     CatalogoServiciosComponent,
+    ActividadesComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
