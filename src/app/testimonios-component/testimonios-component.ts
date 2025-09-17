@@ -1,8 +1,9 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, HostListener, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-testimonios-component',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './testimonios-component.html',
   styleUrl: './testimonios-component.css',
@@ -12,6 +13,7 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
   autoPlayInterval: any;
   visibleCards: number = 3;
   totalTestimonials: number = 0;
+  isBrowser: boolean = false; // 👈 para saber si estamos en navegador
 
   testimonials = [
     {
@@ -52,10 +54,17 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
     },
   ];
 
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
   ngOnInit(): void {
     this.totalTestimonials = this.testimonials.length;
-    this.calculateVisibleCards();
-    this.startAutoPlay();
+
+    if (this.isBrowser) {
+      this.calculateVisibleCards();
+      this.startAutoPlay();
+    }
   }
 
   ngOnDestroy(): void {
@@ -64,10 +73,14 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize() {
-    this.calculateVisibleCards();
+    if (this.isBrowser) {
+      this.calculateVisibleCards();
+    }
   }
 
   calculateVisibleCards() {
+    if (!this.isBrowser) return;
+
     if (window.innerWidth < 768) {
       this.visibleCards = 1;
     } else if (window.innerWidth < 1024) {
@@ -78,6 +91,8 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
   }
 
   startAutoPlay(): void {
+    if (!this.isBrowser) return;
+
     this.autoPlayInterval = setInterval(() => {
       this.nextTestimonial();
     }, 5000);
@@ -101,13 +116,11 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
     if (this.currentIndex > 0) {
       this.currentIndex--;
     } else {
-      // Ir al último grupo posible
       this.currentIndex = Math.max(0, this.totalTestimonials - this.visibleCards);
     }
   }
 
   goToTestimonial(index: number): void {
-    // Asegurarse de que el índice esté dentro de los límites
     if (index <= this.totalTestimonials - this.visibleCards) {
       this.currentIndex = index;
     } else {
@@ -116,15 +129,11 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
   }
 
   selectTestimonial(index: number): void {
-    // Si el testimonio ya está visible, no hacer nada
     if (index >= this.currentIndex && index < this.currentIndex + this.visibleCards) {
       return;
     }
 
-    // Calcular la nueva posición para centrar el testimonio seleccionado
     let newIndex = index - Math.floor(this.visibleCards / 2);
-
-    // Ajustar para que no se salga de los límites
     newIndex = Math.max(0, Math.min(newIndex, this.totalTestimonials - this.visibleCards));
 
     this.currentIndex = newIndex;
@@ -135,16 +144,14 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
   }
 
   getTransformValue(): string {
-    const cardWidth = 100 / this.visibleCards; // Porcentaje de ancho por tarjeta
+    const cardWidth = 100 / this.visibleCards;
     return `translateX(-${this.currentIndex * cardWidth}%)`;
   }
 
-  // Verificar si un testimonio está visible
   isTestimonialVisible(index: number): boolean {
     return index >= this.currentIndex && index < this.currentIndex + this.visibleCards;
   }
 
-  // Obtener la posición relativa dentro del grupo visible
   getTestimonialPosition(index: number): number {
     return index - this.currentIndex;
   }

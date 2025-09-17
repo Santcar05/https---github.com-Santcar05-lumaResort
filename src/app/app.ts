@@ -7,6 +7,8 @@ import { CatalogoServiciosComponent } from './catalogo-servicios-component/catal
 import { ActividadesComponent } from './actividades-component/actividades-component';
 import { CarruselTiposHabitacionComponent } from './carrusel-tipos-habitacion-component/carrusel-tipos-habitacion-component';
 import { TestimoniosComponent } from './testimonios-component/testimonios-component';
+import { ContactoFormComponent } from './contacto-form-component/contacto-form-component';
+import { FooterComponent } from './footer-component/footer-component';
 @Component({
   selector: 'app-root',
   imports: [
@@ -18,6 +20,8 @@ import { TestimoniosComponent } from './testimonios-component/testimonios-compon
     ActividadesComponent,
     CarruselTiposHabitacionComponent,
     TestimoniosComponent,
+    ContactoFormComponent,
+    FooterComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
