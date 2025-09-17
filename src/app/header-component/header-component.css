@@ -1,0 +1,69 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: white;
+}
+
+header {
+  height: 100px;
+  background: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+header nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /*Distribuir los tres espacios de manera equitativa*/
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+header nav ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /*Distribuir los tres espacios de manera equitativa*/
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  list-style-type: none;
+  text-decoration: none;
+}
+header nav ul li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  /*Distribuir los tres espacios de manera equitativa*/
+  width: 100%;
+  height: 100%;
+}
+header nav ul li a {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+}
+header nav div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /*Distribuir los tres espacios de manera equitativa*/
+  justify-content: space-between;
+  /*border: 2px solid black;*/
+  width: 100%;
+  height: 100%;
+}
+#lumaResort {
+  text-align: center;
+  width: 100%;
+  /*LetraCurveado*/
+  font-style: italic;
+}
+.PrimerLi {
+  border-right: 1px solid rgb(186, 186, 186);
+}
