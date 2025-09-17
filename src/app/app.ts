@@ -6,7 +6,7 @@ import { DescubrimientoComponent } from './descubrimiento-component/descubrimien
 import { CatalogoServiciosComponent } from './catalogo-servicios-component/catalogo-servicios-component';
 import { ActividadesComponent } from './actividades-component/actividades-component';
 import { CarruselTiposHabitacionComponent } from './carrusel-tipos-habitacion-component/carrusel-tipos-habitacion-component';
-
+import { TestimoniosComponent } from './testimonios-component/testimonios-component';
 @Component({
   selector: 'app-root',
   imports: [
@@ -17,6 +17,7 @@ import { CarruselTiposHabitacionComponent } from './carrusel-tipos-habitacion-co
     CatalogoServiciosComponent,
     ActividadesComponent,
     CarruselTiposHabitacionComponent,
+    TestimoniosComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
