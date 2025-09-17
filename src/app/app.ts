@@ -2,9 +2,17 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './header-component/header-component';
 import { BannerLandingPageComponent } from './banner-landing-page-component/banner-landing-page-component';
+import { DescubrimientoComponent } from './descubrimiento-component/descubrimiento-component';
+import { CatalogoServiciosComponent } from './catalogo-servicios-component/catalogo-servicios-component';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, BannerLandingPageComponent],
+  imports: [
+    RouterOutlet,
+    HeaderComponent,
+    BannerLandingPageComponent,
+    DescubrimientoComponent,
+    CatalogoServiciosComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

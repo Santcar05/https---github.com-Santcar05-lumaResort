@@ -1,29 +1,17 @@
-<section id="banner" #banner>
-  <div class="slides-container">
-    <div
-      *ngFor="let image of images; let i = index"
-      class="slide"
-      [class.active]="currentIndex === i"
-      [style.background-image]="'url(' + image + ')'"
-      [@slideAnimation]
-    ></div>
-  </div>
+<section id="banner">
+  <img
+    src="https://images.pexels.com/photos/877962/pexels-photo-877962.jpeg"
+    alt="Imagen de fondo del cielo"
+  />
+  <!--
+  <img
+    src="https://images.pexels.com/photos/1392224/pexels-photo-1392224.jpeg"
+    alt="Imagen de fondo del cielo"
+  />-->
 
   <div class="banner-content">
     <h1>Descubre el paraíso en Luma Resort</h1>
-    <p>Disfruta de experiencias únicas en un entorno espectacular</p>
-    <a href="#" class="btn">Reserva ahora</a>
+    <p>Experiencia de lujo en una ubicación privilegiada en la playa de Luma Resort.</p>
+    <a href="#" class="btn">Más información</a>
   </div>
-
-  <div class="indicators">
-    <span
-      *ngFor="let image of images; let i = index"
-      [class.active]="currentIndex === i"
-      (click)="goToSlide(i)"
-    >
-    </span>
-  </div>
-
-  <button class="nav-btn prev" (click)="prevSlide()">&#10094;</button>
-  <button class="nav-btn next" (click)="nextSlide()">&#10095;</button>
 </section>
