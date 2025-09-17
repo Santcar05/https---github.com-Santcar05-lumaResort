@@ -5,6 +5,7 @@ import { BannerLandingPageComponent } from './banner-landing-page-component/bann
 import { DescubrimientoComponent } from './descubrimiento-component/descubrimiento-component';
 import { CatalogoServiciosComponent } from './catalogo-servicios-component/catalogo-servicios-component';
 import { ActividadesComponent } from './actividades-component/actividades-component';
+import { CarruselTiposHabitacionComponent } from './carrusel-tipos-habitacion-component/carrusel-tipos-habitacion-component';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +16,7 @@ import { ActividadesComponent } from './actividades-component/actividades-compon
     DescubrimientoComponent,
     CatalogoServiciosComponent,
     ActividadesComponent,
+    CarruselTiposHabitacionComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
