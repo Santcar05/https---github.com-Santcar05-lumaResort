@@ -13,7 +13,7 @@ export class TestimoniosComponent implements OnInit, OnDestroy {
   autoPlayInterval: any;
   visibleCards: number = 3;
   totalTestimonials: number = 0;
-  isBrowser: boolean = false; // 👈 para saber si estamos en navegador
+  isBrowser: boolean = false;
 
   testimonials = [
     {

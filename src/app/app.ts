@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './header-component/header-component';
-import { BannerLandingPageComponent } from './banner-landing-page-component/banner-landing-page-component';
-import { DescubrimientoComponent } from './descubrimiento-component/descubrimiento-component';
-import { CatalogoServiciosComponent } from './catalogo-servicios-component/catalogo-servicios-component';
-import { ActividadesComponent } from './actividades-component/actividades-component';
+import { HeaderComponent } from './generales-components/header-component/header-component';
+import { BannerLandingPageComponent } from './landing-page-components/banner-landing-page-component/banner-landing-page-component';
+import { DescubrimientoComponent } from './landing-page-components/descubrimiento-component/descubrimiento-component';
+import { CatalogoServiciosComponent } from './servicios-components/catalogo-servicios-component/catalogo-servicios-component';
+import { ActividadesComponent } from './servicios-components/actividades-component/actividades-component';
 import { CarruselTiposHabitacionComponent } from './carrusel-tipos-habitacion-component/carrusel-tipos-habitacion-component';
-import { TestimoniosComponent } from './testimonios-component/testimonios-component';
-import { ContactoFormComponent } from './contacto-form-component/contacto-form-component';
-import { FooterComponent } from './footer-component/footer-component';
+import { TestimoniosComponent } from './landing-page-components/testimonios-component/testimonios-component';
+import { ContactoFormComponent } from './landing-page-components/contacto-form-component/contacto-form-component';
+import { FooterComponent } from './generales-components/footer-component/footer-component';
 @Component({
   selector: 'app-root',
   imports: [
